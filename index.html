@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agende sua Consulta</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Script Oficial do Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <div class="container-agendamento">
+        <header class="agenda-header">
+            <h1>Agendamento PsiPsi Saude Mental</h1>
+            <p>Escolha o profissional e o melhor horário para o seu atendimento.</p>
+        </header>
+
+        <main class="fluxo-agendamento">
+            <!-- PASSO 1: Escolha da Data -->
+            <div class="passo-box">
+                <label for="data-agenda-cliente"><strong>1. Escolha a Data:</strong></label>
+                <input type="date" id="data-agenda-cliente" required onchange="buscarMedicosEHorariosDoDia()">
+            </div>
+
+            <!-- PASSO 2: Container dinâmico onde os cards e horários vão aparecer -->
+            <div id="container-profissionais-dia" class="secao-medicos-dinamica"></div>
+
+            <!-- PASSO 3: Formulário Final de Dados (Aparece após selecionar o horário) -->
+            <div class="passo-box" id="box-passo-dados" style="display: none;">
+                <h3>Dados de Contato</h3>
+                <form id="form-cliente-agendar" onsubmit="salvarAgendamentoCliente(event)">
+                    <input type="hidden" id="medico-selecionado-final">
+                    <input type="hidden" id="horario-selecionado-final">
+
+                    <div class="grupo-input-final">
+                        <label for="nome-cliente">Nome Completo:</label>
+                        <input type="text" id="nome-cliente" placeholder="Digite seu nome" required>
+                    </div>
+                    <div class="grupo-input-final">
+                        <label for="whatsapp-cliente">WhatsApp / Celular:</label>
+                        <input type="tel" id="whatsapp-cliente" placeholder="(00) 00000-0000" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-enviar-agendamento">Confirmar Meu Agendamento</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Vinculado ao seu app.js -->
+    <script src="app.js"></script>
+</body>
+</html>

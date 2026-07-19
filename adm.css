@@ -1,0 +1,246 @@
+/* ==========================================================================
+   1. VARIÁVEIS, RESET E CONFIGURAÇÕES GERAIS
+   ========================================================================== */
+:root {
+    --cor-principal: #4a0e17;
+    --cor-secundaria: #6b1b27;
+    --cor-fundo: #f7f3f3;
+    --cor-texto: #333333;
+    --cor-card-bg: #ffffff;
+    --cor-perigo: #dc3545;
+    --borda-raio: 12px;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: var(--cor-texto);
+    margin: 0;
+    padding: 0;
+    line-height: 1.4;
+    overflow-x: hidden;
+}
+
+.container-painel {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+.container-painel h1 {
+    color: var(--cor-principal);
+    font-size: 1.4rem;
+    text-align: center;
+    margin: 15px 0;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   2. AS SEÇÕES DO PAINEL (FORÇANDO A SOMBRA NA BEIRADINHA)
+   ========================================================================== */
+.secao-painel-box, 
+[class*="secao-painel"], 
+.container-painel > div {
+    background: var(--cor-card-bg) !important;
+    border-radius: var(--borda-raio) !important;
+    padding: 16px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    width: 100%;
+    
+    /* Sombra nítida e visível aplicada diretamente nas bordas */
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12), 0 1px 4px rgba(0, 0, 0, 0.06) !important;
+}
+
+.secao-painel-box h2 {
+    color: var(--cor-principal);
+    font-size: 1.15rem;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.divisor-painel {
+    border: 0;
+    height: 1px;
+    background: #e0e0e0;
+    margin: 20px 0;
+}
+
+/* ==========================================================================
+   3. FILTROS E INPUTS INTERNOS (CORRIGE CORTE DE TEXTO)
+   ========================================================================== */
+.secao-filtro, 
+.secao-painel-box > div[style*="flex"] {
+    background: #f1f3f5;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 100%;
+    box-shadow: none !important; /* Sem sombra interna nos filtros */
+}
+
+.secao-painel-box input, 
+.secao-painel-box select {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    box-sizing: border-box;
+    background-color: #fff;
+}
+
+/* ==========================================================================
+   4. DESTRUIÇÃO DA TABELA NO MOBILE (MÁGICA ANTI-SCROLL HORIZONTAL)
+   ========================================================================== */
+.secao-painel-box table, 
+.secao-painel-box thead, 
+.secao-painel-box tbody, 
+.secao-painel-box th, 
+.secao-painel-box td, 
+.secao-painel-box tr { 
+    display: block; 
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.secao-painel-box thead tr { 
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+}
+
+.secao-painel-box tr { 
+    background: #fdfdfd;
+    border: 1px solid #dee2e6; 
+    border-radius: 6px;
+    margin-bottom: 12px;
+    padding: 10px;
+    box-shadow: none !important;
+}
+
+.secao-painel-box td { 
+    border: none;
+    border-bottom: 1px dashed #eee; 
+    position: relative;
+    padding: 8px 0 8px 45%; 
+    text-align: right; 
+    font-size: 0.9rem;
+    word-break: break-all;
+}
+
+.secao-painel-box td:last-child {
+    border-bottom: none;
+}
+
+.secao-painel-box td:nth-of-type(1):before { content: "Data:"; }
+.secao-painel-box td:nth-of-type(2):before { content: "Horário:"; }
+.secao-painel-box td:nth-of-type(3):before { content: "Profissional:"; }
+.secao-painel-box td:nth-of-type(4):before { content: "Paciente:"; }
+
+.secao-painel-box td:before { 
+    position: absolute;
+    left: 8px;
+    width: 40%; 
+    padding-right: 10px; 
+    white-space: nowrap;
+    text-align: left;
+    font-weight: 600;
+    color: var(--cor-principal);
+}
+
+/* ==========================================================================
+   5. BLOCOS DOS MÉDICOS E MENUS
+   ========================================================================== */
+.grid-medicos-painel {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.secao-painel-box h3 {
+    color: var(--cor-principal);
+    margin: 10px 0 2px 0;
+    font-size: 1.05rem;
+}
+
+.secao-painel-box p {
+    font-size: 0.85rem;
+    color: #555;
+    margin: 5px 0;
+}
+
+/* ==========================================================================
+   6. BOTÕES
+   ========================================================================== */
+button, .btn-acao {
+    width: 100% !important;
+    padding: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+button[onclick*="bloquear"] {
+    background-color: #ffffff;
+    color: var(--cor-secundaria);
+    border: 1px solid var(--cor-secundaria);
+}
+
+button[onclick*="remover"] {
+    background-color: var(--cor-perigo);
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   7. MEDIA QUERIES (RESTAURA A TABELA ORIGINAL EM DESKTOP)
+   ========================================================================== */
+@media (min-width: 600px) {
+    .container-painel {
+        max-width: 750px;
+        padding: 20px;
+    }
+
+    .container-painel h1 { font-size: 1.8rem; }
+    .secao-painel-box h2 { font-size: 1.3rem; }
+
+    .secao-filtro, 
+    .secao-painel-box > div[style*="flex"] {
+        flex-direction: row !important;
+        align-items: center;
+    }
+
+    .secao-filtro input, 
+    .secao-painel-box select {
+        width: auto !important;
+    }
+
+    .secao-painel-box table { display: table; border-collapse: collapse; }
+    .secao-painel-box thead { display: table-header-group; }
+    .secao-painel-box tbody { display: table-row-group; }
+    .secao-painel-box tr { display: table-row; background: none; border: none; margin-bottom: 0; padding: 0; }
+    .secao-painel-box th, 
+    .secao-painel-box td { display: table-cell; padding: 10px; text-align: left; border-bottom: 1px solid #dee2e6; width: auto; }
+    
+    .secao-painel-box td:before { display: none; } 
+    .secao-painel-box td { text-align: left; padding-left: 10px; }
+
+    button, .btn-acao {
+        width: auto !important;
+        padding: 8px 14px;
+    }
+}

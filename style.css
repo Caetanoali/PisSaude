@@ -1,0 +1,247 @@
+/* ==========================================================================
+   1. VARIÁVEIS, RESET E CONFIGURAÇÕES GERAIS
+   ========================================================================== */
+:root {
+    --cor-principal: #4a0e17; /* Tom de vinho baseado no cartão real */
+    --cor-secundaria: #6b1b27;
+    --cor-fundo: #f7f3f3;
+    --cor-texto: #333333;
+    --cor-card-bg: #ffffff;
+    --borda-raio: 12px;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--cor-texto);
+    margin: 0;
+    padding: 0;
+}
+
+.container-agendamento {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.agenda-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.agenda-header h1 {
+    color: var(--cor-principal);
+    font-size: 2.2rem;
+    margin-bottom: 5px;
+}
+
+.agenda-header p {
+    color: #666;
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* ==========================================================================
+   2. ESTRUTURA DOS BLOCOS DINÂMICOS (CARDS + HORÁRIOS)
+   ========================================================================== */
+.secao-medicos-dinamica {
+    margin-top: 25px;
+}
+
+/* Bloco completo de cada médico (Envelopa o Card + a seção de horários) */
+.bloco-medico-agenda-wrap {
+    margin-bottom: 35px !important; /* Corrige o espaço colado entre o primeiro e segundo médico */
+    background: #ffffff;
+    border-radius: var(--borda-raio);
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    display: block;
+}
+
+/* ==========================================================================
+   3. CARTÃO DE APRESENTAÇÃO DO MÉDICO (ESTILO INSTITUCIONAL)
+   ========================================================================== */
+.card-medico-publico {
+    background-color: var(--cor-principal);
+    color: #ffffff;
+    border-radius: var(--borda-raio);
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s;
+}
+
+.card-medico-publico:hover {
+    transform: translateY(-3px);
+}
+
+.foto-medico-container {
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 15px auto;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    overflow: hidden;
+    background-color: #fff;
+}
+
+.foto-medico {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.info-medico-publico h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.info-medico-publico .especialidade {
+    font-size: 0.95rem;
+    opacity: 0.9;
+    margin: 0 0 10px 0;
+}
+
+.tags-atendimento span {
+    font-size: 0.85rem;
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.publico-alvo {
+    font-size: 0.9rem;
+    margin: 5px 0 0 0;
+    opacity: 0.85;
+}
+
+/* ==========================================================================
+   4. SEÇÃO E GRID DE HORÁRIOS DISPONÍVEIS
+   ========================================================================== */
+.vagas-horarios-container {
+    margin-top: 15px;
+    padding-top: 10px;
+}
+
+.vagas-horarios-container h4 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    color: var(--cor-principal);
+    font-size: 1rem;
+}
+
+.vagas-horarios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 10px;
+    margin-bottom: 15px; /* Empurra o conteúdo abaixo para não grudar */
+}
+
+/* Botões de Horário */
+.btn-vaga-hora {
+    background-color: #fff;
+    border: 1px solid var(--cor-principal);
+    color: var(--cor-principal);
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.btn-vaga-hora:hover {
+    background-color: var(--cor-principal);
+    color: #fff;
+}
+
+.btn-vaga-hora.selecionado {
+    background-color: #2e7d32;
+    border-color: #2e7d32;
+    color: #fff;
+}
+
+/* ==========================================================================
+   5. FORMULÁRIOS, CAIXAS DE PASSO E INPUTS
+   ========================================================================== */
+.passo-box {
+    background: var(--cor-card-bg);
+    border-radius: var(--borda-raio);
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border-left: 5px solid var(--cor-principal);
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+input[type="date"], input[type="text"], input[type="tel"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 0.95rem;
+    background-color: #fff;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--cor-principal);
+}
+
+.grupo-input-final {
+    margin-bottom: 15px;
+}
+
+/* Formulário de Dados de Contato Final */
+#box-passo-dados {
+    margin-top: 40px !important; /* Corrige o espaço colado abaixo dos horários do segundo card */
+    background: var(--cor-card-bg);
+    border-radius: var(--borda-raio);
+    padding: 25px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border-left: 5px solid var(--cor-principal);
+}
+
+#box-passo-dados h3 {
+    margin-top: 0;
+    color: var(--cor-principal);
+    margin-bottom: 15px;
+}
+
+/* Botão de Envio */
+.btn-enviar-agendamento {
+    width: 100%;
+    background-color: var(--cor-principal);
+    color: white;
+    border: none;
+    padding: 14px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background-color 0.2s;
+}
+
+.btn-enviar-agendamento:hover {
+    background-color: var(--cor-secundaria);
+}
+
+/* ==========================================================================
+   6. AUXILIARES E FEEDBACKS
+   ========================================================================== */
+.text-center { text-align: center; }
+.text-muted { color: #777; font-size: 0.9rem; }
+.text-danger { color: #b71c1c; font-size: 0.95rem; }

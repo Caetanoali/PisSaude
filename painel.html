@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - Consultório</title>
+    <link rel="stylesheet" href="adm.css">
+
+    <link rel="manifest" href="manifest.json">
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+
+    <!-- Script Oficial do Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+    <div class="container-painel">
+        <h1>Painel de Controle do Consultório</h1>
+
+        <!-- SEÇÃO 1: MONITORAMENTO DE CONSULTAS DO DIA -->
+        <div class="secao-painel-box">
+            <h2>📊 Consultas Agendadas do Dia</h2>
+            <div class="secao-filtro">
+                <label for="filtro-data">Filtrar por Dia:</label>
+                <input type="date" id="filtro-data" onchange="buscarAgendamentosDoDia()">
+            </div>
+
+            <div class="grid-medicos-painel">
+                <!-- Card Dra. Naiara Rios -->
+                <div class="card-painel-medico">
+                    <div class="topo-medico">
+                        <h3>Dra. Naiara Rios</h3>
+                        <span class="subtext">Psicologia Clínica</span>
+                    </div>
+                    <div id="consultas-naiara" class="lista-consultas-dia">
+                        <p class="text-muted">Selecione uma data para carregar as consultas.</p>
+                    </div>
+                </div>
+
+                <!-- Card Dr. Lucas Dornas -->
+                <div class="card-painel-medico">
+                    <div class="topo-medico">
+                        <h3>Dr. Lucas Dornas</h3>
+                        <span class="subtext">Psiquiatria</span>
+                    </div>
+                    <div id="consultas-lucas" class="lista-consultas-dia">
+                        <p class="text-muted">Selecione uma data para carregar as consultas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr class="divisor-painel">
+
+        <!-- SEÇÃO 2: GERENCIADOR DE HORÁRIOS DE ATENDIMENTO (AGENDA BASE) -->
+        <div class="secao-painel-box">
+            <h2>⚙️ Configurar Dias e Horários de Atendimento</h2>
+            <p class="subtext-ajuda">Adicione ou remova quais horários cada médico atende fixo em cada dia da semana.
+            </p>
+
+            <div class="grid-config-horarios">
+                <!-- Formulário de Cadastro -->
+                <div class="card-config-form">
+                    <h3>Cadastrar Novo Horário</h3>
+                    <form id="form-agenda-base" onsubmit="cadastrarHorarioBase(event)">
+                        <label for="config-medico">Profissional:</label>
+                        <select id="config-medico" required>
+                            <option value="naiara">Dra. Naiara Rios</option>
+                            <option value="lucas">Dr. Lucas Dornas</option>
+                        </select>
+
+                        <label for="config-dia">Dia da Semana:</label>
+                        <select id="config-dia" required onchange="carregarListaHorariosBase()">
+                            <option value="1">Segunda-feira</option>
+                            <option value="2">Terça-feira</option>
+                            <option value="3">Quarta-feira</option>
+                            <option value="4">Quinta-feira</option>
+                            <option value="5">Sexta-feira</option>
+                            <option value="6">Sábado</option>
+                            <option value="0">Domingo</option>
+                        </select>
+
+                        <label for="config-hora">Horário de Atendimento:</label>
+                        <input type="time" id="config-hora" required>
+
+                        <button type="submit" class="btn-confirmar">Adicionar à Agenda Base</button>
+                    </form>
+                </div>
+
+                <!-- Listagem Atual dos Horários para Gerenciar -->
+                <div class="card-config-lista">
+                    <h3>Horários Atuais no Dia Selecionado</h3>
+                    <div class="colunas-lista-base">
+                        <div>
+                            <h4>Dra. Naiara Rios</h4>
+                            <div id="lista-base-naiara" class="mini-lista-horarios">--</div>
+                        </div>
+                        <div>
+                            <h4>Dr. Lucas Dornas</h4>
+                            <div id="lista-base-lucas" class="mini-lista-horarios">--</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr class="divisor-painel">
+
+        <!-- SEÇÃO 3: HISTÓRICO GERAL DE CONSULTAS -->
+
+        <div class="secao-painel-box">
+            <h2>📜 Histórico Geral de Agendamentos</h2>
+            <p class="subtext-ajuda">Busque por agendamentos antigos ou futuros cadastrados no sistema.</p>
+
+            <div class="filtros-historico">
+                <input type="text" id="busca-historico-nome" placeholder="🔍 Buscar por nome do paciente..."
+                    oninput="filtrarHistoricoNaTela()">
+
+                <div class="secao-painel-box" style="text-align: center; margin-top: 20px;">
+                    <button id="btn-limpar-historico" class="btn-acao btn-perigo"
+                        style="background-color: #6b1b27; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">
+                        🗑️ Limpar o Histórico
+                    </button>
+                </div>
+
+                <select id="busca-historico-medico" onchange="filtrarHistoricoNaTela()">
+                    <option value="todos">Todos os Profissionais</option>
+                    <option value="naiara">Dra. Naiara Rios</option>
+                    <option value="lucas">Dr. Lucas Dornas</option>
+                </select>
+            </div>
+
+            <div class="tabela-responsiva">
+                <table class="tabela-historico">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Horário</th>
+                            <th>Profissional</th>
+                            <th>Paciente</th>
+                            <th>WhatsApp</th>
+                            <th>Status/Tipo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpo-tabela-historico">
+                        <tr>
+                            <td colspan="6" class="text-center text-muted">Carregando histórico...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Bloqueio Manual de Horário -->
+    <div id="modal-bloquear-horario" class="modal" style="display: none;">
+        <div class="modal-conteudo">
+            <h3>Bloquear Horário na Agenda</h3>
+            <form id="form-bloqueio" onsubmit="confirmarBloqueioVaga(event)">
+                <input type="hidden" id="modal-bloqueio-medico-id">
+                <input type="hidden" id="modal-bloqueio-data">
+
+                <label for="select-horario-bloqueio">Selecione o Horário:</label>
+                <select id="select-horario-bloqueio" required>
+                    <option value="">-- Escolha o Horário --</option>
+                    <option value="08:00">08:00</option>
+                    <option value="09:00">09:00</option>
+                    <option value="10:00">10:00</option>
+                    <option value="11:00">11:00</option>
+                    <option value="13:00">13:00</option>
+                    <option value="14:00">14:00</option>
+                    <option value="15:00">15:00</option>
+                    <option value="16:00">16:00</option>
+                    <option value="17:00">17:00</option>
+                </select>
+
+                <div class="modal-botoes">
+                    <button type="button" onclick="fecharModalBloqueio()" class="btn-cancelar">Voltar</button>
+                    <button type="submit" class="btn-confirmar">Bloquear Vaga</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="painel.js"></script>
+</body>
+
+</html>

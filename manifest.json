@@ -1,0 +1,8 @@
+{
+  "name": "Agenda Consultório",
+  "short_name": "Agenda",
+  "start_url": "painel.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4a0e17"
+}
