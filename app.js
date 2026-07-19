@@ -14,8 +14,8 @@ const infoMedicos = {
     },
     lucas: {
         nome: "Lucas Dornas",
-        especialidade: "Médico Pós graduando em Psiquiatria | CREMESP 210777",
-        tags: "• Presencial | Online •",
+        especialidade: "Médico - Psiquiatria | CREMESP 210777",
+        tags: "• Presencial •",
         publico: "Atendimento adulto e especializado",
         foto: "https://vpgsifisqeszgbyjonmr.supabase.co/storage/v1/object/public/Fotos%20Medicos/lucas.jpg"
     }
@@ -148,6 +148,15 @@ async function salvarAgendamentoCliente(event) {
     event.preventDefault();
 
     const data = document.getElementById('data-agenda-cliente').value;
+    
+    // --- Nova Validação de Segurança ---
+    const hoje = new Date().toISOString().split('T')[0];
+    if (data < hoje) {
+        alert("Erro: Não é possível agendar para uma data passada.");
+        return; 
+    }
+    // ------------------------------------
+
     const medicoId = document.getElementById('medico-selecionado-final').value;
     const horario = document.getElementById('horario-selecionado-final').value;
     const nome = document.getElementById('nome-cliente').value;

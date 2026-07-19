@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
     <!-- Script Oficial do Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
+
 <body>
 
     <div class="container-agendamento">
@@ -41,14 +43,21 @@
                         <label for="whatsapp-cliente">WhatsApp / Celular:</label>
                         <input type="tel" id="whatsapp-cliente" placeholder="(00) 00000-0000" required>
                     </div>
-                    
+
                     <button type="submit" class="btn-enviar-agendamento">Confirmar Meu Agendamento</button>
                 </form>
             </div>
         </main>
     </div>
 
+    <script>
+        // Define a data mínima do calendário como o dia atual
+        const hoje = new Date().toISOString().split('T')[0];
+        document.getElementById('data-agenda-cliente').setAttribute('min', hoje);
+    </script>
+
     <!-- Vinculado ao seu app.js -->
     <script src="app.js"></script>
 </body>
+
 </html>
